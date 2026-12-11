@@ -2,7 +2,7 @@
     --bg-outer: #ebe5dc;
     --bg-paper: #faf8f4;
     --ink-primary: #262320;
-    --ink-muted: #5e5852;
+    --ink-muted: #a69e95;
     --accent-gold: #8c7355;
     --border-subtle: #d6cec2;
 }
@@ -64,7 +64,7 @@ header {
     margin-bottom: 0.5rem;
 }
 
- h1 {
+h1 {
     font-family: 'Parisienne', 'Playfair Display', Georgia, serif;
     font-size: 3.75rem;
     font-weight: 400;
@@ -108,6 +108,36 @@ header {
 .social-dot {
     color: var(--accent-gold);
     font-style: normal;
+}
+
+.location-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.4rem;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+}
+
+.location-row a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.location-row a:hover {
+    color: var(--accent-gold);
+}
+
+.location-row svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--accent-gold);
+    fill: none;
+    stroke-width: 1.75;
 }
 
 /* Dividers */
@@ -264,12 +294,92 @@ header {
     font-size: 1.35rem;
     color: var(--ink-primary);
     margin-bottom: 0.25rem;
+    font-weight: 500;
 }
 
 .lightbox-desc {
     font-style: italic;
     font-size: 1.05rem;
     color: var(--ink-muted);
+}
+
+.lightbox-media-box {
+    position: relative;
+    margin-top: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
+.lightbox-img,
+.lightbox-video,
+.lightbox-iframe {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: cover;
+    border: 1px solid var(--accent-gold);
+    display: block;
+    background-color: #181512;
+}
+
+.lightbox-iframe {
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(250, 248, 244, 0.88);
+    border: 1px solid var(--accent-gold);
+    color: var(--ink-primary);
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 2;
+}
+
+.lightbox-nav:hover {
+    background-color: var(--accent-gold);
+    color: var(--bg-paper);
+}
+
+.lightbox-nav.prev {
+    left: 10px;
+}
+
+.lightbox-nav.next {
+    right: 10px;
+}
+
+.lightbox-nav.hidden {
+    display: none;
+}
+
+.lightbox-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+}
+
+.lightbox-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-gold);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+.lightbox-dot.active {
+    background-color: var(--accent-gold);
 }
 
 .dish-photo {
@@ -322,14 +432,380 @@ header {
 .dish-desc {
     font-size: 1.05rem;
     font-style: italic;
+    font-weight: 400;
     color: var(--ink-muted);
     margin-top: 0.2rem;
+}
+
+.allergen-notice {
+    position: relative;
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+
+.allergen-notice::before {
+    content: "◇";
+    position: absolute;
+    top: -0.65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--bg-paper);
+    padding: 0 0.65rem;
+    color: var(--accent-gold);
+    font-size: 0.85rem;
+}
+
+.allergen-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-gold);
+    margin-bottom: 0.45rem;
+}
+
+.allergen-text {
+    font-size: 0.96rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.allergen-text strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+/* 3-Step Custom Product Section */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.step-card {
+    border: 1px solid var(--border-subtle);
+    background-color: rgba(255, 255, 255, 0.45);
+    padding: 1.35rem 1.1rem;
+    text-align: center;
+    position: relative;
+}
+
+.step-number {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--accent-gold);
+    margin-bottom: 0.15rem;
+}
+
+.step-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-primary);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.step-list,
+.step-nuts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.step-list li {
+    margin-bottom: 0.55rem;
+    font-size: 1.02rem;
+    color: var(--ink-primary);
+}
+
+.step-list li small {
+    font-style: italic;
+    color: var(--ink-muted);
+}
+
+.step-note {
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    margin-top: 0.15rem;
+    line-height: 1.35;
+}
+
+.step-nuts li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.98rem;
+    margin-bottom: 0.65rem;
+}
+
+.step-nuts small {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    color: var(--ink-muted);
+}
+
+/* Sophisticated Editorial 3-Step Builder */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.step-card {
+    padding: 1.5rem 1.35rem;
+    text-align: left;
+    position: relative;
+}
+
+/* Delicate vertical hairline dividers between columns on desktop */
+.step-card:not(:last-child) {
+    border-right: 1px solid var(--border-subtle);
+}
+
+.step-number {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.1rem;
+}
+
+.step-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-primary);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.95rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 500;
+}
+
+.option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+/* Clean Borderless Menu-Line Buttons */
+.option-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid transparent;
+    color: var(--ink-muted);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.98rem;
+    padding: 0.35rem 0.15rem;
+    cursor: pointer;
+    transition: color 0.25s ease;
+    text-align: left;
+}
+
+.option-btn:hover {
+    color: var(--ink-primary);
+}
+
+.option-btn.active {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+/* Diamond Radio Indicator */
+.opt-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.opt-mark {
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--border-subtle);
+    transition: color 0.25s ease;
+}
+
+.opt-mark::before {
+    content: "◇";
+}
+
+.option-btn:hover .opt-mark {
+    color: var(--accent-gold);
+}
+
+.option-btn.active .opt-mark {
+    color: var(--accent-gold);
+}
+
+.option-btn.active .opt-mark::before {
+    content: "◈";
+}
+
+/* Aligning Nuts & Sizes with Dotted Leaders */
+.option-group[data-step="nut"] .option-btn,
+.option-group[data-step="size"] .option-btn {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.option-group[data-step="size"] .option-btn small {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.option-price {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+}
+
+.option-btn.active .option-price {
+    color: var(--accent-gold);
+}
+
+/* Step II Style Rows */
+.opt-style-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.style-addon {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+}
+
+.option-group[data-step="style"] .option-btn small {
+    display: block;
+    padding-left: 1.35rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    margin-top: 0.1rem;
+    line-height: 1.35;
+}
+
+.size-footnote {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-top: 1rem;
+    line-height: 1.4;
+}
+
+/* Understated Editorial Summary Strip */
+.builder-summary {
+    margin-top: 1.25rem;
+    padding: 0.95rem 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+}
+
+.summary-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-primary);
+    margin-top: 0.1rem;
+}
+
+.summary-action {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.summary-total {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+}
+
+/* Delicate Ghost Button for Copy Order */
+.copy-order-btn {
+    background: transparent;
+    color: var(--ink-primary);
+    border: 1px solid var(--accent-gold);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    padding: 0.55rem 1.15rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.copy-order-btn:hover {
+    background-color: var(--accent-gold);
+    color: var(--bg-paper);
+}
+
+/* Responsive Mobile Layout */
+@media (max-width: 720px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-card:not(:last-child) {
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .builder-summary {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .summary-action {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.size-footnote {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-top: 0.85rem;
+    line-height: 1.4;
 }
 
 /* Footer */
 footer {
     text-align: center;
-    margin-top: 2.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border-subtle);
     font-size: 0.95rem;
@@ -339,46 +815,56 @@ footer {
 
 /* Mobile Adjustments */
 @media (max-width: 600px) {
-  body {
-    padding: 1rem 0.5rem;
-  }
-  .menu-frame {
-    padding: 2rem 1.25rem;
-  }
-  h1 {
-    font-size: 2rem;
-  }
-  .social-links {
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-  .social-dot {
-    display: none;
-  }
-  .dish {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.75rem;
-    margin-bottom: 2.15rem;
-  }
-  .dish-photo-wrap {
-    width: 140px;
-    height: 140px;
-  }
-  .dish-details {
-    width: 100%;
-  }
-  .dish-header {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-  .dish-dots {
-    display: none;
-  }
-  .dish-price::before {
-    content: "— ";
-    color: var(--accent-gold);
-  }
+    body {
+        padding: 1rem 0.5rem;
+    }
+
+    .menu-frame {
+        padding: 2rem 1.25rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .social-links {
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .social-dot {
+        display: none;
+    }
+
+    .dish {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+        margin-bottom: 2.15rem;
+    }
+
+    .dish-photo-wrap {
+        width: 140px;
+        height: 140px;
+    }
+
+    .dish-details {
+        width: 100%;
+    }
+
+    .dish-header {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .dish-dots {
+        display: none;
+    }
+
+    .dish-price::before {
+        content: "— ";
+        color: var(--accent-gold);
+    }
 }
